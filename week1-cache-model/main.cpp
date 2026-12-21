@@ -194,7 +194,7 @@ int main() {
               << std::setw(16) << "miss BW GB/s"
               << "\n";
 
-    for (std::size_t assoc : {std::size_t{1}, std::size_t{4}}) {
+    for (std::size_t assoc : {std::size_t{1}, std::size_t{2}, std::size_t{4}, std::size_t{8}}) {
         for (std::size_t size_kib : {16, 32, 64, 128, 256, 512, 1024}) {
             const CacheConfig cfg{size_kib * 1024, assoc};
             const Stats s = run_one(cfg, p, trace);
