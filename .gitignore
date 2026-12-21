@@ -1,0 +1,23 @@
+# Build outputs
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
