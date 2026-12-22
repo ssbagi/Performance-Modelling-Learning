@@ -41,8 +41,8 @@ struct Params {
     double      frequency_hz        = 3.0e9;
 
     // Synthetic workload shape.
-    std::size_t working_set_bytes   = 64 * 1024;
-    double      working_set_share   = 0.80;   // rest is streaming
+    std::size_t working_set_bytes   = 1024 * 1024;
+    double      working_set_share   = 0.50;   // rest is streaming
     std::uint64_t seed              = 42;     // fixed => reproducible sweeps
 };
 
@@ -176,7 +176,6 @@ Stats run_one(const CacheConfig& cfg, const Params& p,
 int main() {
     const Params p;
     const auto trace = make_trace(p);
-
     std::cout << "Trace: " << p.num_accesses << " accesses, "
               << (p.working_set_share * 100) << "% to a "
               << (p.working_set_bytes / 1024) << " KiB working set, "
@@ -226,6 +225,14 @@ int main() {
               << "  1. Where is the knee of the hit-rate curve, and why there?\n"
               << "  2. Why does 4-way help (or not) at the same size?\n"
               << "  3. Finish this sentence: \"Beyond ___ KiB, cache size stops\n"
-              << "     mattering for this workload because ___.\"\n";
+              << "     mattering for this workload because ___.\"\n\n"
+              << "Day 2 questions (predict first, no running):\n"
+              << "  1. Working set 64 KiB -> 256 KiB: where does the knee move?\n"
+              << "  2. Does 4-way still lose at exactly 256 KiB?\n"
+              << "  3. Working-set share 0.80 -> 0.50: what happens to the\n"
+              << "     streaming contribution?\n"
+              << "  4. At 1 MiB, what is the hit-rate ceiling?\n"
+              << "     Streaming steps 8 B through 64 B lines: account for reuse\n"
+              << "     within each line; is 50% really the ceiling?\n";
     return 0;
 }

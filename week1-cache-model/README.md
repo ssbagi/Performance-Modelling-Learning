@@ -49,6 +49,24 @@ miss BW demand = misses x line size / (accesses x AMAT / frequency)
    predict the result *before* running. Prediction, then evidence —
    that loop is the whole job.
 
+## Day 2 questions
+
+Predict first, with no run:
+
+1. Change the working-set size from 64 KiB to 256 KiB. Where will the
+   knee move, and approximately how does it relate to the working-set
+   size?
+2. At exactly 256 KiB, does 4-way still lose to direct-mapped?
+3. Change `working_set_share` from 0.80 to 0.50. How should the
+   streaming contribution change?
+4. At 1 MiB, what hit-rate ceiling do you expect? Streaming steps 8 B
+   through 64 B lines: do not assume the streaming portion contributes
+   0% hits (or a 50% overall ceiling) without accounting for line
+   reuse.
+
+After predicting, run the sweep and compare the evidence. Then explain
+the capacity, conflict, and spatial-locality effects separately.
+
 ## Extension TODOs (marked in the code)
 
 - Count evictions; add writes and dirty writebacks, and include that
